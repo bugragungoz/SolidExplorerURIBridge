@@ -3,6 +3,7 @@ package io.github.bugragungoz.solidbridge;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -13,6 +14,7 @@ import android.provider.DocumentsContract;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,6 +26,8 @@ import android.widget.Toast;
 public final class SetupActivity extends Activity implements View.OnClickListener {
 
     private TextView solidStatus;
+    private ImageView solidIcon;
+    private ImageView defaultIcon;
     private Button solidAction;
     private TextView defaultStatus;
     private TextView defaultHint;
@@ -38,6 +42,8 @@ public final class SetupActivity extends Activity implements View.OnClickListene
         setContentView(R.layout.activity_setup);
 
         solidStatus = findViewById(R.id.solid_status);
+        solidIcon = findViewById(R.id.solid_icon);
+        defaultIcon = findViewById(R.id.default_icon);
         solidAction = findViewById(R.id.solid_action);
         defaultStatus = findViewById(R.id.default_status);
         defaultHint = findViewById(R.id.default_hint);
@@ -76,22 +82,22 @@ public final class SetupActivity extends Activity implements View.OnClickListene
 
         String solidVersion = versionName(TrampolineActivity.SOLID_PACKAGE);
         if (solidVersion != null) {
-            setStatus(solidStatus, getString(R.string.status_solid_installed, solidVersion),
-                    R.color.status_ok);
+            setStatus(solidStatus, solidIcon, getString(R.string.status_solid_installed, solidVersion),
+                    State.OK);
             solidAction.setVisibility(View.GONE);
         } else {
-            setStatus(solidStatus, getString(R.string.status_solid_missing), R.color.status_error);
+            setStatus(solidStatus, solidIcon, getString(R.string.status_solid_missing), State.ERROR);
             solidAction.setVisibility(View.VISIBLE);
         }
 
         String defaultPackage = defaultHandler(pm, sampleFolderIntent());
         blockingPackage = null;
         if (getPackageName().equals(defaultPackage)) {
-            setStatus(defaultStatus, getString(R.string.status_default_bridge), R.color.status_ok);
+            setStatus(defaultStatus, defaultIcon, getString(R.string.status_default_bridge), State.OK);
             defaultHint.setVisibility(View.GONE);
             defaultAction.setVisibility(View.GONE);
         } else if (defaultPackage == null) {
-            setStatus(defaultStatus, getString(R.string.status_default_none), R.color.status_warning);
+            setStatus(defaultStatus, defaultIcon, getString(R.string.status_default_none), State.WARNING);
             defaultHint.setText(R.string.hint_set_default);
             defaultHint.setVisibility(View.VISIBLE);
             defaultAction.setText(R.string.action_set_default);
@@ -99,8 +105,8 @@ public final class SetupActivity extends Activity implements View.OnClickListene
         } else {
             blockingPackage = defaultPackage;
             CharSequence label = appLabel(pm, defaultPackage);
-            setStatus(defaultStatus, getString(R.string.status_default_other, label),
-                    R.color.status_error);
+            setStatus(defaultStatus, defaultIcon, getString(R.string.status_default_other, label),
+                    State.ERROR);
             defaultHint.setText(R.string.hint_clear_defaults);
             defaultHint.setVisibility(View.VISIBLE);
             defaultAction.setText(getString(R.string.action_clear_defaults, label));
@@ -108,9 +114,24 @@ public final class SetupActivity extends Activity implements View.OnClickListene
         }
     }
 
-    private void setStatus(TextView view, String text, int colorRes) {
-        view.setText(text);
-        view.setTextColor(getColor(colorRes));
+    private enum State {
+        OK(R.drawable.ic_status_ok, R.color.m3_primary),
+        WARNING(R.drawable.ic_status_warning, R.color.m3_tertiary),
+        ERROR(R.drawable.ic_status_error, R.color.m3_error);
+
+        final int icon;
+        final int color;
+
+        State(int icon, int color) {
+            this.icon = icon;
+            this.color = color;
+        }
+    }
+
+    private void setStatus(TextView text, ImageView icon, String message, State state) {
+        text.setText(message);
+        icon.setImageResource(state.icon);
+        icon.setImageTintList(ColorStateList.valueOf(getColor(state.color)));
     }
 
     /** A folder that exists on every device, addressed the way other apps address folders. */

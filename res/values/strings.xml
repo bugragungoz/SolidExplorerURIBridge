@@ -3,21 +3,21 @@
     <string name="app_name" translatable="false">Solid Folder Bridge</string>
     <string name="setup_subtitle">Opens folder links from other apps (LocalSend, browsers, messengers…) in the right folder of Solid Explorer.</string>
 
-    <string name="section_solid">1 · Solid Explorer</string>
-    <string name="status_solid_installed">✓ Installed (version %1$s)</string>
-    <string name="status_solid_missing">✗ Not installed. The bridge forwards folders to Solid Explorer, so it is needed.</string>
+    <string name="section_solid">Solid Explorer</string>
+    <string name="status_solid_installed">Installed (version %1$s)</string>
+    <string name="status_solid_missing">Not installed. The bridge forwards folders to Solid Explorer, so it is needed.</string>
     <string name="action_get_solid">Get Solid Explorer</string>
 
-    <string name="section_default">2 · Default app for opening folders</string>
-    <string name="status_default_bridge">✓ Solid Folder Bridge. Folder links are fixed automatically.</string>
-    <string name="status_default_none">! Not set yet. Android asks every time.</string>
-    <string name="status_default_other">✗ %1$s opens folders directly, so the bridge never sees them.</string>
+    <string name="section_default">Default app for opening folders</string>
+    <string name="status_default_bridge">Active. Folder links are fixed automatically.</string>
+    <string name="status_default_none">Not set yet. Android asks every time.</string>
+    <string name="status_default_other">%1$s opens folders directly, so the bridge never sees them.</string>
     <string name="hint_set_default">Tap the button, choose “Solid Folder Bridge” and then “Always”.</string>
     <string name="hint_clear_defaults">In App info, open “Open by default” (Samsung: “Set as default”), clear the defaults and come back here.</string>
     <string name="action_set_default">Set as default</string>
     <string name="action_clear_defaults">Open %1$s app info</string>
 
-    <string name="section_test">3 · Test</string>
+    <string name="section_test">Test</string>
     <string name="hint_test">Opens your Download folder the same way other apps do. It should appear in Solid Explorer.</string>
     <string name="action_test">Open Download folder</string>
 

@@ -15,7 +15,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Setup screen in the launcher: shows whether Solid Explorer is installed and which app opens
+- Setup screen in the launcher (Material 3 look, wallpaper colors on Android 12+): shows whether Solid Explorer is installed and which app opens
   folders, links to the right settings page and has a one-tap test.
 - Turkish translation.
 - App icon (adaptive, with an Android 13+ themed icon).

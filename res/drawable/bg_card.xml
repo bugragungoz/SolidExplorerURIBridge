@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M3 filled card: surface container, 16dp corners -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/m3_surface_container" />
+    <corners android:radius="16dp" />
+</shape>
