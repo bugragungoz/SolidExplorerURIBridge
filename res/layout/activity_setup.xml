@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fitsSystemWindows pads the content away from the status and navigation bars, which the app
+     draws behind on Android 15+ (edge-to-edge is enforced there). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textAppearance="?android:attr/textAppearanceLarge"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Setup.Hint"
+            android:text="@string/setup_subtitle" />
+
+        <TextView
+            style="@style/Setup.Section"
+            android:text="@string/section_solid" />
+
+        <TextView
+            android:id="@+id/solid_status"
+            style="@style/Setup.Body" />
+
+        <Button
+            android:id="@+id/solid_action"
+            style="@style/Setup.Button"
+            android:text="@string/action_get_solid"
+            android:visibility="gone" />
+
+        <TextView
+            style="@style/Setup.Section"
+            android:text="@string/section_default" />
+
+        <TextView
+            android:id="@+id/default_status"
+            style="@style/Setup.Body" />
+
+        <TextView
+            android:id="@+id/default_hint"
+            style="@style/Setup.Hint"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/default_action"
+            style="@style/Setup.Button"
+            android:visibility="gone" />
+
+        <TextView
+            style="@style/Setup.Section"
+            android:text="@string/section_test" />
+
+        <TextView
+            style="@style/Setup.Hint"
+            android:text="@string/hint_test" />
+
+        <Button
+            android:id="@+id/test_action"
+            style="@style/Setup.Button"
+            android:text="@string/action_test" />
+
+        <TextView
+            android:id="@+id/version"
+            style="@style/Setup.Hint"
+            android:layout_marginTop="32dp" />
+    </LinearLayout>
+</ScrollView>

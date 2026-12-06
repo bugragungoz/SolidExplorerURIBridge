@@ -1,28 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.local.solidbridge"
-    android:versionCode="1"
-    android:versionName="1.0">
+    package="io.github.bugragungoz.solidbridge"
+    android:versionCode="2"
+    android:versionName="2.0.0">
 
     <uses-sdk
         android:minSdkVersion="26"
-        android:targetSdkVersion="35" />
+        android:targetSdkVersion="36" />
 
+    <!-- No permissions: the bridge only rewrites a URI and starts another app. -->
+
+    <!-- Android 11+ package visibility: see Solid Explorer and the apps that open folders. -->
     <queries>
         <package android:name="pl.solidexplorer2" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="vnd.android.document/directory" />
+        </intent>
     </queries>
 
     <application
-        android:label="Solid Folder Bridge"
-        android:allowBackup="false">
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Bridge">
 
         <activity
-            android:name=".TrampolineActivity"
-            android:exported="true"
-            android:theme="@android:style/Theme.NoDisplay"
-            android:excludeFromRecents="true"
-            android:noHistory="true">
+            android:name=".SetupActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
+        <!--
+            The bridge. Theme.NoDisplay creates no window, so nothing is drawn or animated.
+            taskAffinity="" keeps it out of the app's own task: with NEW_TASK callers it would
+            otherwise bring the setup screen to the front.
+        -->
+        <activity
+            android:name=".TrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+
+            <!-- Storage Access Framework folders, e.g. from LocalSend's "Open folder" -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -30,13 +57,14 @@
                 <data android:mimeType="vnd.android.document/directory" />
             </intent-filter>
 
+            <!-- Generic folder MIME types used by other apps -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:mimeType="resource/folder" />
+                <data android:mimeType="inode/directory" />
             </intent-filter>
-
         </activity>
     </application>
 </manifest>

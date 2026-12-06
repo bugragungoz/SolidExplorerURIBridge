@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_subtitle">Diğer uygulamalardan gelen klasör bağlantılarını (LocalSend, tarayıcılar, mesajlaşma uygulamaları…) Solid Explorer’da doğru klasörde açar.</string>
+
+    <string name="section_solid">1 · Solid Explorer</string>
+    <string name="status_solid_installed">✓ Yüklü (sürüm %1$s)</string>
+    <string name="status_solid_missing">✗ Yüklü değil. Köprü klasörleri Solid Explorer’a ilettiği için gerekli.</string>
+    <string name="action_get_solid">Solid Explorer’ı yükle</string>
+
+    <string name="section_default">2 · Klasörleri açan varsayılan uygulama</string>
+    <string name="status_default_bridge">✓ Solid Folder Bridge. Klasör bağlantıları otomatik düzeltiliyor.</string>
+    <string name="status_default_none">! Henüz ayarlanmadı. Android her seferinde soruyor.</string>
+    <string name="status_default_other">✗ Klasörleri doğrudan %1$s açıyor, bu yüzden köprüye hiç ulaşmıyorlar.</string>
+    <string name="hint_set_default">Düğmeye dokunun, “Solid Folder Bridge”i seçin ve ardından “Her zaman”a dokunun.</string>
+    <string name="hint_clear_defaults">Uygulama bilgisinde “Varsayılan olarak aç” (Samsung: “Varsayılan olarak ayarla”) bölümüne girin, varsayılanları temizleyin ve buraya geri dönün.</string>
+    <string name="action_set_default">Varsayılan yap</string>
+    <string name="action_clear_defaults">%1$s uygulama bilgisini aç</string>
+
+    <string name="section_test">3 · Test</string>
+    <string name="hint_test">İndirilenler klasörünü diğer uygulamaların yaptığı gibi açar. Solid Explorer’da açılmalı.</string>
+    <string name="action_test">İndirilenler klasörünü aç</string>
+
+    <string name="version_format">Sürüm %1$s</string>
+
+    <string name="chooser_title">Klasörü şununla aç</string>
+    <string name="error_solid_missing">Solid Explorer yüklü değil.</string>
+    <string name="error_launch_failed">Solid Explorer bu klasörü açamadı.</string>
+    <string name="error_no_app">Bunu açabilecek bir uygulama bulunamadı.</string>
+</resources>
