@@ -141,8 +141,8 @@ git push origin v2.0.0
 ```
 
 CI etiketin `versionName` ile eşleştiğini denetler, testleri çalıştırır, APK'yı derleyip imzalar
-ve sağlama toplamlarıyla birlikte bir GitHub sürümü yayımlar. İmzalama gizli değerleri eksikse
-sürüm derlemesi başarısız olur. Push ve pull request'ler de derlenip test edilir; APK'ları
+ve sağlama toplamlarıyla birlikte bir GitHub sürümü yayımlar. İmzalama gizli değerleri eksikse APK yine
+derlenir ama yayımlanmaz; onu elle bir sürüme yükleyebilirsiniz. Push ve pull request'ler de derlenip test edilir; APK'ları
 workflow artifact'ı olarak indirilebilir.
 
 ## Sorun giderme

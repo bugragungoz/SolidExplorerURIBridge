@@ -136,8 +136,8 @@ git push origin v2.0.0
 ```
 
 CI checks that the tag matches `versionName`, runs the tests, builds and signs the APK and
-publishes a GitHub release with checksums. A release build fails if the signing secrets are
-missing. Pushes and pull requests are built and tested too; their APKs are available as
+publishes a GitHub release with checksums. Without the signing secrets the APK is still built but not
+published; upload it to a release by hand instead. Pushes and pull requests are built and tested too; their APKs are available as
 workflow artifacts.
 
 ## Troubleshooting
