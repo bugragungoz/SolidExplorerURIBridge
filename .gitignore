@@ -1,0 +1,18 @@
+# Build output
+build/
+*.apk
+*.idsig
+*.dex
+
+# Signing keys: never commit them
+*.jks
+*.keystore
+*.p12
+
+# IDEs and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+local.properties
