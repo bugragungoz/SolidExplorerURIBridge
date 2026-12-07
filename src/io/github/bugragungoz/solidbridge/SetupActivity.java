@@ -70,9 +70,12 @@ public final class SetupActivity extends Activity implements View.OnClickListene
             openStorePage(TrampolineActivity.SOLID_PACKAGE);
         } else if (id == R.id.default_action && blockingPackage != null) {
             openAppInfo(blockingPackage);
+        } else if (id == R.id.default_action) {
+            // Android shows the app chooser; "Always" makes the bridge the default. The setup
+            // flag stops the bridge from also opening the folder: testing is up to the user.
+            launch(sampleFolderIntent().putExtra(TrampolineActivity.EXTRA_SETUP_ONLY, true));
         } else {
-            // Not yet the default: Android shows the app chooser ("Always" makes us the default).
-            // Already the default: an end-to-end test through the bridge into Solid Explorer.
+            // End-to-end test through the bridge into Solid Explorer.
             launch(sampleFolderIntent());
         }
     }

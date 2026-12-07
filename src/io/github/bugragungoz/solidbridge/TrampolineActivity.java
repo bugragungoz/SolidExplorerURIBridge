@@ -31,6 +31,13 @@ public final class TrampolineActivity extends Activity {
     static final String SOLID_PACKAGE = "pl.solidexplorer2";
     static final String MIME_RESOURCE_FOLDER = "resource/folder";
 
+    /**
+     * Set by the setup screen on the intent that makes Android show its app chooser. Picking
+     * the bridge there only stores the default: nothing must be opened, the user checks it
+     * with the test button.
+     */
+    static final String EXTRA_SETUP_ONLY = "io.github.bugragungoz.solidbridge.SETUP_ONLY";
+
     private static final int GRANT_FLAGS = Intent.FLAG_GRANT_READ_URI_PERMISSION
             | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
             | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
@@ -49,7 +56,7 @@ public final class TrampolineActivity extends Activity {
 
     private void forward(Intent incoming) {
         Uri uri = incoming == null ? null : incoming.getData();
-        if (uri == null) {
+        if (uri == null || incoming.getBooleanExtra(EXTRA_SETUP_ONLY, false)) {
             return;
         }
 

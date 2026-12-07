@@ -12,7 +12,7 @@
     <string name="status_default_bridge">Active. Folder links are fixed automatically.</string>
     <string name="status_default_none">Not set yet. Android asks every time.</string>
     <string name="status_default_other">%1$s opens folders directly, so the bridge never sees them.</string>
-    <string name="hint_set_default">Tap the button, choose “Solid Folder Bridge” and then “Always”.</string>
+    <string name="hint_set_default">Tap the button, choose “Solid Folder Bridge” and then “Always”. Nothing will open; check it with the test below.</string>
     <string name="hint_clear_defaults">In App info, open “Open by default” (Samsung: “Set as default”), clear the defaults and come back here.</string>
     <string name="action_set_default">Set as default</string>
     <string name="action_clear_defaults">Open %1$s app info</string>

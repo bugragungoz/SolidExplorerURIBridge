@@ -11,7 +11,7 @@
     <string name="status_default_bridge">Etkin. Klasör bağlantıları otomatik düzeltiliyor.</string>
     <string name="status_default_none">Henüz ayarlanmadı. Android her seferinde soruyor.</string>
     <string name="status_default_other">Klasörleri doğrudan %1$s açıyor, bu yüzden köprüye hiç ulaşmıyorlar.</string>
-    <string name="hint_set_default">Düğmeye dokunun, “Solid Folder Bridge”i seçin ve ardından “Her zaman”a dokunun.</string>
+    <string name="hint_set_default">Düğmeye dokunun, “Solid Folder Bridge”i seçin ve ardından “Her zaman”a dokunun. Hiçbir şey açılmaz; aşağıdaki testle kontrol edin.</string>
     <string name="hint_clear_defaults">Uygulama bilgisinde “Varsayılan olarak aç” (Samsung: “Varsayılan olarak ayarla”) bölümüne girin, varsayılanları temizleyin ve buraya geri dönün.</string>
     <string name="action_set_default">Varsayılan yap</string>
     <string name="action_clear_defaults">%1$s uygulama bilgisini aç</string>
