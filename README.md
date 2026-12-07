@@ -11,7 +11,7 @@ Supports internal storage, SD cards and USB drives. Android 8.0+.
 
 ## Setup
 
-1. Download the APK from [Releases](../../releases/latest) and install it. Coming from 1.0? Uninstall it first.
+1. Download the APK from [Releases](../../releases/latest) and install it.
 2. Open the app. It shows whether Solid Explorer is installed and which app currently opens folders.
 3. If another app (Solid Explorer included) is the default, the button opens its App info; clear its defaults there.
 4. Tap **Set as default**, choose **Solid Folder Bridge**, then **Always**. Nothing opens at this point.
